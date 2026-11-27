@@ -37,7 +37,7 @@ Semana5/
 ## Reproducir el análisis
 Requiere .NET 8 SDK:
 ```
-cd codigo/analisis
+cd Semana5/codigo/analisis
 dotnet build -nologo -v q
 dotnet build -nologo -v q -p:CodigoFuente=../corregido -p:ErrorLog=resultados_corregido.sarif
 ```
