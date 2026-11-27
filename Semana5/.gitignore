@@ -1,0 +1,29 @@
+# Archivos auxiliares de LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.lof
+*.lot
+*.lol
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)
+*.fdb_latexmk
+*.fls
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.bak
+*.sav
+
+# Compilación de .NET
+bin/
+obj/
+.vs/
+
+# Sistema
+Thumbs.db
+desktop.ini
