@@ -1,0 +1,432 @@
+% !TeX program = pdflatex
+% Plantilla institucional editable — UTEQ | Verificación y Validación de Software
+\documentclass[12pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[autostyle=false,style=english]{csquotes}
+\usepackage[a4paper,top=2.25cm,bottom=2.2cm,left=2.4cm,right=2.2cm,headheight=28pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{setspace}
+\setstretch{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\definecolor{azul}{HTML}{122A46}
+\definecolor{azulmedio}{HTML}{254B71}
+\definecolor{turquesa}{HTML}{008D95}
+\definecolor{dorado}{HTML}{E2B45E}
+\definecolor{tint}{HTML}{F3F7FA}
+\definecolor{gris}{HTML}{566579}
+\definecolor{borde}{HTML}{D8E2EB}
+\definecolor{codigo}{HTML}{F7F9FC}
+\definecolor{verdeorcid}{HTML}{A6CE39}
+% =================== DATOS EDITABLES ===================
+\newcommand{\universidad}{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}
+\newcommand{\facultad}{FACULTAD DE CIENCIAS DE LA COMPUTACIÓN}
+\newcommand{\carrera}{CARRERA DE INGENIERÍA DE SOFTWARE}
+\newcommand{\materia}{Verificación y Validación de Software}
+\newcommand{\tema}{ANÁLISIS ESTÁTICO DE CÓDIGO FUENTE}
+\newcommand{\temaproyecto}{Sistema web parametrizable de gestión de labores y pagos para fincas}
+\newcommand{\estudiante}{Tahiny Mel Chavarría Cuenca\hfill\orcidperfil{0009-0002-4277-586X}\newline Edson Daniel Fuertes Arraes\hfill\orcidperfil{0009-0005-9559-4319}\newline Génesis Adriana Gutiérrez Ortega\hfill\orcidperfil{0009-0004-8257-504X}}
+\newcommand{\docente}{José Steven Cordero Bazurto}
+\newcommand{\curso}{Quinto semestre — Paralelo B}
+\newcommand{\grupo}{Grupo 4}
+\newcommand{\fechaentrega}{27 de noviembre de 2026}
+\newcommand{\lugar}{Quevedo -- Ecuador}
+\newcommand{\anio}{2026}
+% Enlace al repositorio con el código original y corregido (REEMPLAZAR)
+\newcommand{\repositorio}{https://github.com/USUARIO/REPOSITORIO}
+\newcommand{\logoinstitucional}{%
+	\IfFileExists{logos/logo-uteq.png}{\includegraphics[height=3.1cm,keepaspectratio]{logos/logo-uteq.png}}{%
+		\begin{tikzpicture}\draw[turquesa,line width=1.5pt] (0,0) circle (1.12);
+			\node[font=\bfseries\Large,text=azul] at (0,0) {UTEQ};\end{tikzpicture}}}
+\newcommand{\orcidperfil}[1]{\href{https://orcid.org/#1}{\tikz[baseline=-0.15em]{\node[circle,fill=verdeorcid,inner sep=1.8pt,text=white,font=\sffamily\bfseries\scriptsize]{iD};}\enspace\textcolor{black}{#1}}}
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}.}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black,pdftitle={\tema},pdfauthor={Chavarría, Fuertes, Gutiérrez}}
+\addto\captionsspanish{\renewcommand{\contentsname}{Contenido}\renewcommand{\listfigurename}{Índice de figuras}\renewcommand{\listtablename}{Índice de tablas}}
+\titleformat{\section}{\Large\bfseries\color{black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{black}}{\thesubsection}{0.75em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black}}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{19pt}{10pt}
+\titlespacing*{\subsection}{0pt}{13pt}{5pt}
+\titlecontents{section}[0em]{\vspace{4pt}\bfseries\color{black}}{\contentslabel{2.2em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\captionsetup{font=small,labelfont={bf,color=black},labelsep=period}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textbf{UTEQ}\enspace|\enspace Ingeniería de Software}
+\fancyhead[R]{\small Informe académico}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borde}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\footrulewidth}{0pt}
+\newtcolorbox{destacado}[1][]{enhanced,breakable,colback=tint,colframe=borde,boxrule=.6pt,arc=2mm,
+	borderline west={3pt}{0pt}{turquesa},left=13pt,right=11pt,top=9pt,bottom=9pt,#1}
+\newtcolorbox{resultado}[1][]{enhanced,breakable,colback=white,colframe=turquesa!55,boxrule=.75pt,arc=2mm,
+	title={\bfseries Resultado o hallazgo},coltitle=black,colbacktitle=tint,#1}
+\lstdefinestyle{estiloUTEQ}{backgroundcolor=\color{codigo},basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{black}\bfseries,commentstyle=\color{black}\itshape,
+	stringstyle=\color{black},numbers=left,numberstyle=\tiny\color{black},
+	numbersep=10pt,stepnumber=1,frame=single,rulecolor=\color{borde},framesep=8pt,
+	breaklines=true,breakatwhitespace=false,showstringspaces=false,tabsize=2,
+	keepspaces=true,columns=fullflexible,captionpos=b,xleftmargin=7pt,xrightmargin=3pt}
+\lstset{style=estiloUTEQ,
+	literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+	{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {❯}{{>}}1 {—}{{--}}1}
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Índice de códigos}
+\makeatletter
+\def\bstctlcite{\@ifnextchar[{\@bstctlcite}{\@bstctlcite[@auxout]}}
+\def\@bstctlcite[#1]#2{\@bsphack\@for\@citeb:=#2\do{\edef\@citeb{\expandafter\@firstofone\@citeb}\if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}\@esphack}
+\makeatother
+\begin{document}
+	\bstctlcite{IEEEexample:BSTcontrol}
+	\begin{titlepage}
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[azul] (current page.north west) rectangle ([yshift=-1.05cm]current page.north east);
+			\fill[turquesa] ([yshift=-1.05cm]current page.north west) rectangle ([yshift=-1.12cm]current page.north east);
+			\fill[azul] ([yshift=1.05cm]current page.south west) rectangle (current page.south east);
+			\fill[dorado] ([xshift=1.8cm,yshift=1.05cm]current page.south west) rectangle
+			([xshift=5.7cm,yshift=1.12cm]current page.south west);
+		\end{tikzpicture}
+		\vspace*{0.35cm}
+		\begin{center}
+			\logoinstitucional\\[0.55cm]
+			{\normalsize\bfseries\color{black}\universidad}\\[0.16cm]
+			{\small\color{black}\facultad}\\[0.12cm]
+			{\small\bfseries\color{black}\carrera}
+		\end{center}
+		\vspace{1.25cm}
+		\begin{center}
+			{\small\bfseries\color{black}\MakeUppercase{INFORME ACADÉMICO}}\\[0.48cm]
+			{\fontsize{21}{26}\selectfont\bfseries\color{black}\tema}\\[0.4cm]
+			{\large\itshape\color{black}\temaproyecto}\\[0.55cm]
+			{\color{dorado}\rule{3.7cm}{2pt}}\\[0.35cm]
+			{\large\color{black}\materia}
+		\end{center}
+		\vfill
+		\begin{tcolorbox}[colback=tint,colframe=borde,arc=2mm,boxrule=.7pt,left=15pt,right=15pt,top=12pt,bottom=12pt]
+			\renewcommand{\arraystretch}{1.75}
+			\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}m{3.1cm}>{\raggedright\arraybackslash}m{10.7cm}@{}}
+				Integrantes: & \estudiante\\
+				Grupo: & \grupo\\
+				Docente: & \docente\\
+				Curso: & \curso\\
+				Entrega: & \fechaentrega
+			\end{tabular}
+		\end{tcolorbox}
+		\vspace{0.65cm}
+		\begin{center}{\bfseries\color{black}\lugar\quad |\quad\anio}\end{center}
+		\vspace{0.35cm}
+	\end{titlepage}
+	\pagenumbering{roman}
+	\setcounter{page}{1}
+	\tableofcontents
+	\clearpage
+	\listoftables
+	\clearpage
+	\pagenumbering{arabic}
+
+	\section{Introducción}
+	El análisis estático examina el código fuente sin ejecutarlo con el fin de encontrar defectos potenciales, malas prácticas, vulnerabilidades y problemas de mantenibilidad antes de que lleguen a las pruebas o a los usuarios. Forma parte de las actividades de verificación, ya que contrasta el código con reglas y buenas prácticas conocidas~\cite{adrion1982}. Sin embargo, las herramientas automatizadas tienen límites: un estudio comparativo de seis herramientas encontró poca o ninguna coincidencia entre ellas y una precisión baja en sus advertencias~\cite{lenarduzzi2023}. Por esa razón, la práctica combina una inspección manual con una herramienta automatizada y compara ambos resultados.
+
+	El código evaluado es el módulo de usuarios y la capa de acceso a datos del prototipo de escritorio desarrollado para la finca \enquote{San Rafael}, que es el código inicial del que dispone el grupo. Como se indicó en el primer informe, el sistema web parametrizable se construirá desde cero, de modo que los problemas que se detecten aquí sirven como lecciones concretas para su diseño: el inicio de sesión, la recuperación de contraseñas y el manejo de la conexión a la base de datos son funciones que también tendrá el sistema web.
+
+	El informe describe el módulo, presenta la inspección manual, la herramienta seleccionada y la evidencia de su ejecución, la matriz de hallazgos, la comparación entre ambos métodos, las correcciones aplicadas con su comprobación y las conclusiones técnicas.
+	\begin{destacado}
+		\textbf{Repositorio del código evaluado.} \url{\repositorio}\\
+		Contiene la carpeta \texttt{codigo/original} (código tal como se analizó), \texttt{codigo/corregido} (código con las correcciones) y \texttt{codigo/analisis} (proyecto de configuración de la herramienta y resultados en formato SARIF).
+	\end{destacado}
+
+	\section{Desarrollo}
+	\subsection{Descripción del módulo evaluado}
+	\textbf{Lenguaje y plataforma.} C\# sobre .NET Framework~4.8, en una solución de Windows Forms organizada en tres capas: presentación, negocios y datos. La base de datos es SQL Server y todo el acceso se realiza mediante procedimientos almacenados.
+
+	\textbf{Propósito del módulo.} El módulo \texttt{USUARIOS} de la capa de negocios gestiona la autenticación, los permisos por rol, el mantenimiento de usuarios, la recuperación de contraseña por correo electrónico y la auditoría de acciones. Se incluyó además la clase de conexión de la capa de datos porque todas las clases del módulo dependen de ella. El Cuadro~\ref{tab:archivos} resume los archivos analizados.
+	\begin{table}[H]\centering
+		\caption{Archivos del módulo evaluado}\label{tab:archivos}
+		\small\renewcommand{\arraystretch}{1.25}
+		\begin{tabularx}{\linewidth}{@{}>{\ttfamily}p{4.6cm}>{\raggedleft\arraybackslash}p{1.1cm}X@{}}
+			\toprule
+			\normalfont\bfseries Archivo & \bfseries Líneas & \bfseries Principales funciones o métodos\\ \midrule
+			csInicioSesion.cs & 138 & \texttt{ValidarUsuario}, \texttt{CifrarContrasena}, \texttt{CargarDatosPerfil}, \texttt{CargarPermisos}\\
+			csUsuario.cs & 356 & CRUD de usuarios, \texttt{SolicitarRecuperacion}, \texttt{ValidarCodigo}, \texttt{ResetearContrasena}, \texttt{ValidarFortalezaContrasena}, \texttt{GenerarCodigoAlfanumerico}, \texttt{EnviarCorreoRecuperacion}\\
+			csUserLoginCache.cs & 26 & Datos de la sesión y permisos del usuario autenticado\\
+			csAuditoria.cs & 95 & \texttt{RegistrarAccion}, \texttt{ProcesarRespuestaSP}\\
+			csDashBoard.cs & 41 & Indicadores del panel principal\\
+			IInicioSesion, IUsuario, IAuditoria, IDashBoard & 80 & Interfaces del módulo\\
+			csConexionbd.cs, IConexionbd.cs & 117 & \texttt{abrirConexion}, \texttt{cerrarConexion}, \texttt{RetornaDataTableSP}, \texttt{EjecutarScalarSP}\\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+
+	\textbf{Características revisables mediante análisis estático.} El módulo maneja credenciales, cifrado de contraseñas, generación de códigos de seguridad, conexión a la base de datos, conversión de datos devueltos por procedimientos almacenados y manejo de excepciones. Todas estas características pueden revisarse leyendo el código, sin ejecutar el programa ni conectarse a la base de datos.
+
+	\subsection{Resultados de la inspección manual}
+	La inspección se realizó antes de usar la herramienta, leyendo cada archivo con una lista de comprobación basada en los criterios de la práctica. Cada hallazgo recibió un identificador (H-xx) que se mantiene en la matriz del apartado~\ref{sec:matriz}. El Cuadro~\ref{tab:inspeccion} resume lo encontrado por criterio y sus consecuencias.
+	\begin{table}[H]\centering
+		\caption{Resultados de la inspección manual por criterio}\label{tab:inspeccion}
+		\small\renewcommand{\arraystretch}{1.25}
+		\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}X>{\raggedright\arraybackslash}p{4.3cm}@{}}
+			\toprule
+			\bfseries Criterio & \bfseries Hallazgo & \bfseries Posible consecuencia\\ \midrule
+			Vulnerabilidades de seguridad & La cadena de conexión con la cuenta \texttt{sa} y su contraseña, y el usuario y la clave de aplicación del correo emisor, están escritos en el código (H-01, H-02). Las contraseñas se guardan con SHA-256 sin sal ni iteraciones (H-03). El código de recuperación se genera con \texttt{Random} (H-04). & Cualquiera con acceso al código o al ejecutable obtiene control total de la base de datos y de la cuenta de correo; los hashes pueden romperse con tablas precalculadas.\\
+			Validaciones ausentes & \texttt{ValidarUsuario} y \texttt{ValidarFortalezaContrasena} no comprueban valores nulos (H-05). La expresión regular de caracteres especiales repite \texttt{?} y no acepta símbolos comunes como \texttt{-} o \texttt{\_} (H-19). & Excepción no controlada durante el inicio de sesión; rechazo de contraseñas válidas.\\
+			Código duplicado & El método \texttt{CifrarContrasena} está copiado en \texttt{csInicioSesion} y \texttt{csUsuario} (H-06). & Un cambio en el algoritmo en una sola clase impediría iniciar sesión a los usuarios.\\
+			Errores lógicos y manejo de datos & Si la conexión falla, \texttt{RetornaDataTableSP} devuelve \texttt{null} y el inicio de sesión lo interpreta como credenciales incorrectas (H-08). \texttt{ValidarUsuario} devuelve \texttt{true} también para usuarios inactivos (H-09). Los datos de la empresa se insertan en el HTML del correo sin codificar (H-20). & Mensajes engañosos para el usuario; contrato del método confuso; correo con contenido alterado.\\
+			Manejo de excepciones & Bloques \texttt{catch} vacíos o genéricos en la conexión, la foto de perfil, el correo y la auditoría (H-07). & Errores ocultos y difíciles de diagnosticar.\\
+			Buenas prácticas y diseño & Los permisos de la sesión viven en una clase estática con propiedades públicas modificables (H-10). Las clases crean \texttt{new csConexionbd()} aunque existe la interfaz \texttt{IConexionbd} (H-11). & Cualquier parte del código puede elevar permisos; el módulo no puede probarse sin base de datos.\\
+			Legibilidad y nombres & Prefijo \texttt{cs} en clases, métodos en \textit{camelCase} (\texttt{abrirConexion}), guiones bajos en propiedades (\texttt{P\_Gestion}) (H-18). & Código menos uniforme con las convenciones de C\#.\\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	La organización general del módulo es correcta: separa capas, usa regiones y comentarios, y emplea parámetros en todas las llamadas a procedimientos almacenados, lo que evita la inyección SQL. Por ello, los hallazgos se concentran en seguridad y manejo de errores más que en la estructura.
+
+	\subsection{Herramienta de análisis estático seleccionada}
+	Se seleccionaron los \textbf{Roslyn Analyzers} de Microsoft (paquete \texttt{Microsoft.\allowbreak CodeAnalysis.\allowbreak NetAnalyzers}, reglas CA), incluidos en el SDK de .NET~8.0.134. La elección se justifica por tres razones. Primero, son los analizadores oficiales del compilador de C\#, por lo que entienden los tipos y no solo el texto del código. Segundo, cubren las categorías que pide la práctica: confiabilidad, seguridad, diseño, rendimiento y nomenclatura~\cite{mscodeanalysis}. Tercero, son gratuitos y se integran en Visual Studio, la herramienta con la que se desarrolló el prototipo, de modo que el equipo puede seguir usándolos.
+
+	\subsection{Evidencias de configuración y ejecución}
+	\label{sec:evidencias}
+	Como el proyecto original usa el formato antiguo de .NET Framework, se creó un proyecto auxiliar de análisis que compila únicamente los archivos del módulo sin modificarlos. El Código~\ref{lst:csproj} muestra su configuración: \texttt{AnalysisMode=All} activa todas las reglas y \texttt{ErrorLog} guarda los resultados en formato SARIF.
+	\lstinputlisting[language=XML,caption={Proyecto de análisis \texttt{AnalisisUsuarios.csproj}},label={lst:csproj}]{evidencias/AnalisisUsuarios.csproj}
+
+	El archivo \texttt{.editorconfig} (Código~\ref{lst:editorconfig}) eleva todas las reglas a advertencia y excluye dos carpetas que no forman parte del código evaluado: \texttt{Stubs}, con las firmas mínimas de \texttt{System.Data.SqlClient} necesarias para compilar sin conexión al repositorio de paquetes NuGet, y \texttt{Dependencias}, con la clase \texttt{csEmpresa} que \texttt{csUsuario} utiliza.
+	\lstinputlisting[caption={Configuración de severidades en \texttt{.editorconfig}},label={lst:editorconfig}]{evidencias/editorconfig.txt}
+
+	El análisis se ejecutó con la compilación del proyecto, sin ejecutar el programa:
+	\begin{lstlisting}[language=bash,caption={Comandos de ejecución del análisis},label={lst:comando}]
+dotnet --version            # 8.0.134
+dotnet build -nologo -v q   # código original -> resultados.sarif
+dotnet build -nologo -v q -p:CodigoFuente=../corregido -p:ErrorLog=resultados_corregido.sarif
+	\end{lstlisting}
+
+	La compilación terminó sin errores y con 43 advertencias. El Código~\ref{lst:salida} reproduce la salida obtenida (mensajes recortados a una línea).
+	\lstinputlisting[basicstyle=\ttfamily\scriptsize,numbers=none,caption={Salida de los Roslyn Analyzers sobre el código original},label={lst:salida}]{evidencias/salida_original.txt}
+
+	El Cuadro~\ref{tab:reglas} agrupa las advertencias por regla e indica la interpretación del equipo. La columna de interpretación distingue entre advertencias que señalan un problema real y advertencias que requieren revisión porque no aplican al contexto del proyecto.
+	\begin{table}[H]\centering
+		\caption{Advertencias de los Roslyn Analyzers por regla}\label{tab:reglas}
+		\small\renewcommand{\arraystretch}{1.25}
+		\begin{tabularx}{\linewidth}{@{}>{\ttfamily}p{1.3cm}>{\centering\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{4.2cm}X@{}}
+			\toprule
+			\normalfont\bfseries Regla & \bfseries N.º & \bfseries Qué indica & \bfseries Interpretación\\ \midrule
+			CA1305 & 17 & Conversión sin cultura explícita & Mayormente falso positivo: convierte enteros de la base de datos, no texto del usuario.\\
+			CA1707 & 6 & Guiones bajos en nombres & Problema de estilo real (H-14).\\
+			CA1822 & 5 & Método que puede ser estático & Mantenibilidad; dos casos revelan la duplicación H-06.\\
+			CA1031 & 5 & Captura de excepción genérica & Problema real (H-07).\\
+			CA1859 & 4 & Usar el tipo concreto en lugar de la interfaz & Rechazada: contradice el uso de interfaces (H-11).\\
+			CA1850 & 2 & Usar \texttt{SHA256.HashData} & No aplica: el método no existe en .NET Framework~4.8 (H-17).\\
+			CA5394 & 1 & Generador aleatorio inseguro & Vulnerabilidad real (H-04).\\
+			CA1307 & 1 & \texttt{Replace} sin \texttt{StringComparison} & Falso positivo: la comparación por defecto ya es ordinal (H-16).\\
+			CA1062 & 1 & Parámetro sin validar contra nulo & Defecto potencial real (H-05).\\
+			CA1001 & 1 & Campo desechable en clase no desechable & Advertencia de mantenibilidad (H-12).\\ \midrule
+			\normalfont\bfseries Total & \bfseries 43 & & \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	Para reproducir el análisis en Visual Studio basta con instalar el paquete NuGet \texttt{Microsoft.\allowbreak CodeAnalysis.\allowbreak NetAnalyzers} en el proyecto \texttt{CapaDeNegocios}, definir \texttt{<AnalysisMode>}\allowbreak\texttt{All}\allowbreak\texttt{</AnalysisMode>} en el archivo \texttt{.csproj} y compilar; las advertencias aparecen en la Lista de errores.
+
+	\subsection{Matriz de hallazgos identificados}
+	\label{sec:matriz}
+	El Cuadro~\ref{tab:matriz} registra todos los hallazgos. El tipo sigue la clasificación pedida: defecto potencial (DP), advertencia de mantenibilidad (AM), incumplimiento de estilo (IE) y posible vulnerabilidad (PV). El origen indica si el hallazgo surgió de la inspección manual (M), de la herramienta (H) o de ambas (A). La severidad se propuso según el daño que causaría el problema en la finca: crítica, alta, media o baja.
+	{\scriptsize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+		\begin{longtable}{@{}>{\bfseries}p{0.75cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.6cm}>{\centering\arraybackslash}p{0.55cm}>{\centering\arraybackslash}p{0.6cm}>{\raggedright\arraybackslash}p{1.05cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+			\caption{Matriz de hallazgos}\label{tab:matriz}\\
+			\toprule
+			ID & \bfseries Ubicación & \bfseries Descripción & \bfseries Tipo & \bfseries Orig. & \bfseries Sev. & \bfseries Posible impacto & \bfseries Recomendación\\ \midrule
+			\endfirsthead
+			\toprule
+			ID & \bfseries Ubicación & \bfseries Descripción & \bfseries Tipo & \bfseries Orig. & \bfseries Sev. & \bfseries Posible impacto & \bfseries Recomendación\\ \midrule
+			\endhead
+			\bottomrule
+			\endfoot
+			H-01 & \texttt{csConexionbd()} l.~15; \texttt{EnviarCorreo\-Recuperacion} l.~266--267 & Credenciales de la base de datos y del correo emisor escritas en el código. & PV & M & Crítica & Acceso total a la base de datos y a la cuenta de correo. & Leerlas de variables de entorno o de un archivo de configuración protegido; revocar la clave expuesta.\\
+			H-02 & \texttt{csConexionbd()} l.~15 & La aplicación se conecta con la cuenta \texttt{sa}. & PV & M & Alta & Un error o ataque afecta a todo el servidor SQL. & Crear un usuario con permisos solo de ejecución de los procedimientos.\\
+			H-03 & \texttt{CifrarContrasena} (ambas clases) & SHA-256 sin sal ni iteraciones para contraseñas. & PV & M & Alta & Hashes rompibles con tablas precalculadas. & Usar PBKDF2, bcrypt o Argon2id con sal~\cite{owasp2025}.\\
+			H-04 & \texttt{GenerarCodigo\-Alfanumerico} l.~233--235 & Código de recuperación generado con \texttt{System.Random}. & PV & A & Alta & Código predecible; toma de cuentas. & Usar \texttt{Random\-Number\-Generator}.\\
+			H-05 & \texttt{ValidarFortaleza\-Contrasena} l.~207; \texttt{ValidarUsuario} l.~59 & Parámetros sin validar contra \texttt{null}. & DP & A & Media & Excepción por referencia nula sin controlar. & Validar la entrada antes de usarla.\\
+			H-06 & \texttt{csInicioSesion} l.~94; \texttt{csUsuario} l.~188 & Método \texttt{CifrarContrasena} duplicado. & AM & M & Media & Cambios inconsistentes que bloquean el inicio de sesión. & Extraerlo a una clase de seguridad única.\\
+			H-07 & \texttt{abrirConexion}, \texttt{EjecutarScalarSP}, \texttt{ObtenerFotoPerfil}, \texttt{EnviarCorreo\-Recuperacion}, \texttt{RegistrarAccion} & Captura de excepciones genérica o vacía. & DP & A & Media & Errores ocultos; diagnóstico difícil. & Capturar excepciones específicas y registrar el error.\\
+			H-08 & \texttt{RetornaDataTableSP} l.~42; \texttt{ValidarUsuario} l.~70 & Un fallo de conexión se informa como credenciales incorrectas; \texttt{EjecutarScalarSP} devuelve $-2$ como si fuera un dato. & DP & M & Media & Mensaje engañoso; el panel podría mostrar $-2$ trabajadores. & Distinguir el error de conexión del resultado vacío.\\
+			H-09 & \texttt{ValidarUsuario} l.~78--85 & Devuelve \texttt{true} para un usuario inactivo. & AM & M & Baja & Un cliente que solo revise el valor de retorno daría acceso. & Devolver un resultado con estado explícito.\\
+			H-10 & \texttt{csUserLoginCache} & Permisos de sesión en propiedades estáticas públicas modificables. & PV & M & Media & Elevación de permisos desde cualquier formulario. & Usar setters privados y un único método de carga.\\
+			H-11 & Constructores del módulo & Creación directa de \texttt{csConexionbd} pese a existir \texttt{IConexionbd}. & AM & M & Baja & No se puede probar sin base de datos. & Recibir la interfaz por el constructor.\\
+			H-12 & \texttt{csConexionbd} l.~8 & Campo \texttt{SqlConnection} en clase no desechable (CA1001). & AM & H & Baja & Conexión abierta si ocurre un error antes del \texttt{finally}. & Usar la conexión como variable local con \texttt{using}.\\
+			H-13 & 17 conversiones \texttt{Convert.ToInt32/64} (CA1305) & Conversión sin \texttt{IFormatProvider}. & IE & H & Baja & Ninguno en datos numéricos de la base de datos. & Indicar la cultura invariante donde se convierta texto.\\
+			H-14 & \texttt{csUserLoginCache} l.~19--24 (CA1707) & Guiones bajos en nombres de propiedades. & IE & A & Baja & Menor legibilidad. & Renombrar a \textit{PascalCase} junto con la capa de presentación.\\
+			H-15 & 5 métodos (CA1822) & Métodos privados que no usan datos de instancia. & AM & H & Baja & Ninguno funcional. & Marcarlos como \texttt{static}.\\
+			H-16 & \texttt{ValidarCodigo} l.~168 (CA1307) & \texttt{Replace} sin \texttt{StringComparison}. & IE & H & Baja & Ninguno: la comparación ya es ordinal. & Puede suprimirse justificadamente.\\
+			H-17 & \texttt{CifrarContrasena} (CA1850) & Sugiere \texttt{SHA256.HashData}. & AM & H & Baja & No aplica a .NET Framework~4.8. & Suprimir; no es un defecto.\\
+			H-18 & Todo el módulo & Prefijo \texttt{cs}, métodos en \textit{camelCase}, mezcla de convenciones. & IE & M & Baja & Código menos uniforme. & Adoptar las convenciones de nombres de .NET en el sistema web.\\
+			H-19 & \texttt{ValidarFortaleza\-Contrasena} l.~222 & La clase de caracteres especiales repite \texttt{?} y omite \texttt{-}, \texttt{\_}, \texttt{+}. & DP & M & Baja & Rechazo de contraseñas que el usuario cree válidas. & Usar \texttt{[\^{}A-Za-z0-9]}.\\
+			H-20 & \texttt{GenerarHtmlCorreo} & Datos de la empresa insertados en HTML sin codificar. & PV & M & Baja & Contenido alterado en el correo si se editan los datos. & Codificar con \texttt{WebUtility.HtmlEncode}.\\
+		\end{longtable}
+	}
+
+	\subsection{Comparación entre análisis manual y automatizado}
+	De los 20 hallazgos, 11 provienen solo de la inspección manual, 5 solo de la herramienta y 4 de ambos métodos (Cuadro~\ref{tab:comparacion}).
+	\begin{table}[H]\centering
+		\caption{Distribución de hallazgos por origen y tipo}\label{tab:comparacion}
+		\small\renewcommand{\arraystretch}{1.25}
+		\begin{tabular}{@{}lccccc@{}}
+			\toprule
+			\bfseries Origen & \bfseries PV & \bfseries DP & \bfseries AM & \bfseries IE & \bfseries Total\\ \midrule
+			Solo inspección manual & 5 & 2 & 3 & 1 & 11\\
+			Solo herramienta & 0 & 0 & 3 & 2 & 5\\
+			Ambos métodos & 1 & 2 & 0 & 1 & 4\\ \midrule
+			\bfseries Total & 6 & 4 & 6 & 4 & 20\\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\textbf{¿Qué problemas fueron identificados mediante ambos métodos?} El generador aleatorio inseguro (H-04), la falta de validación de nulos (H-05), la captura genérica de excepciones (H-07) y los guiones bajos en los nombres de los permisos (H-14). Son problemas que siguen un patrón sintáctico claro, por lo que la herramienta los reconoce sin necesidad de entender el propósito del código.
+
+	\textbf{¿Qué hallazgos detectó únicamente la herramienta?} El campo desechable de la conexión (H-12), las conversiones sin cultura (H-13), los métodos que pueden ser estáticos (H-15), el uso de \texttt{Replace} sin comparación explícita (H-16) y la sugerencia de \texttt{HashData} (H-17). Son detalles de bajo nivel que una lectura humana suele pasar por alto, aunque casi todos tienen severidad baja.
+
+	\textbf{¿Qué problemas fueron identificados únicamente mediante la inspección manual?} Los más graves: las credenciales en el código (H-01), la cuenta \texttt{sa} (H-02), el hash sin sal (H-03), los errores lógicos del inicio de sesión (H-08, H-09), los permisos modificables (H-10), la duplicación (H-06), la dependencia concreta (H-11), los nombres (H-18), la expresión regular (H-19) y el HTML sin codificar (H-20). La herramienta no los detecta porque exigen conocer la intención del código: que una cadena literal es una contraseña real, que $-2$ es un código de error y no un conteo, o que SHA-256 no es adecuado para contraseñas aunque sea un algoritmo seguro. Incluso señaló la línea del hash (CA1850), pero por rendimiento y no por seguridad.
+
+	\textbf{¿Qué advertencias requieren revisión adicional antes de considerarse defectos?} CA1305, porque convierte valores numéricos de la base de datos donde la cultura no influye; CA1307, porque \texttt{Replace} ya compara de forma ordinal; CA1850, porque la API sugerida no existe en .NET Framework~4.8 y aparece solo porque el análisis se compiló con .NET~8; y CA1859, que recomienda reemplazar la interfaz por la clase concreta. Esta última es el caso más ilustrativo: aplicarla empeoraría el diseño, porque eliminaría la posibilidad de sustituir la conexión por un objeto simulado en pruebas. Ninguna de estas advertencias se registró como defecto confirmado.
+
+	\textbf{¿Por qué el análisis estático no garantiza por sí solo el correcto funcionamiento del software?} Porque revisa la forma del código, no su comportamiento con datos reales. En este módulo la lógica principal vive en los procedimientos almacenados (\texttt{spLoginUsuario}, \texttt{SP\_VALIDAR\_CODIGO}), que la herramienta no analiza; tampoco puede saber si el cálculo de permisos coincide con los roles definidos por la finca. Además, produce falsos positivos, como los vistos en el apartado anterior, y falsos negativos, como H-01, que era el problema más grave. Por ello debe complementarse con pruebas unitarias, de integración y de aceptación~\cite{myers2011,lenarduzzi2023}.
+
+	\subsection{Propuesta y comprobación de correcciones}
+	Se corrigieron cinco hallazgos que podían resolverse sin modificar la base de datos ni la capa de presentación. Las correcciones se aplicaron sobre una copia del módulo (\texttt{codigo/corregido}); el código original del prototipo no se modificó. Después de cada corrección se repitió el análisis con la misma configuración (Código~\ref{lst:comando}) y, para los hallazgos que la herramienta no detecta, se repitió la inspección manual.
+
+	\subsubsection{C-1. Credenciales fuera del código (H-01)}
+	\textbf{Causa probable.} Durante el desarrollo se priorizó que la aplicación funcionara en el equipo de un integrante y las credenciales quedaron escritas como literales. En el Código~\ref{lst:c1a} se ocultaron los valores reales.
+	\begin{lstlisting}[language={[Sharp]C},caption={Código original (valores ocultos)},label={lst:c1a}]
+cadenaConexion = @"Server=...;Database=bdFincaSanRafael;User Id=sa;Password=<OCULTA>;";
+string correoEmisor = "efuertesa2@uteq.edu.ec";
+string passwordEmisor = "<CLAVE_DE_APLICACION_OCULTA>";
+	\end{lstlisting}
+	\textbf{Solución.} Las credenciales se leen de variables de entorno del equipo donde se instala la aplicación. Si la cadena de conexión no existe, el sistema lo informa de forma explícita en lugar de intentar conectarse.
+	\begin{lstlisting}[language={[Sharp]C},caption={Código corregido},label={lst:c1b}]
+cadenaConexion = Environment.GetEnvironmentVariable("FINCA_DB_CONEXION");
+if (string.IsNullOrWhiteSpace(cadenaConexion))
+    throw new InvalidOperationException("No se definió la variable de entorno FINCA_DB_CONEXION.");
+string correoEmisor = Environment.GetEnvironmentVariable("FINCA_SMTP_USUARIO");
+string passwordEmisor = Environment.GetEnvironmentVariable("FINCA_SMTP_CLAVE");
+if (string.IsNullOrEmpty(correoEmisor) || string.IsNullOrEmpty(passwordEmisor)) return false;
+	\end{lstlisting}
+	\textbf{Comprobación.} Como los Roslyn Analyzers no tienen una regla para credenciales embebidas, se repitió la inspección manual con una búsqueda de patrones sobre ambas versiones: en el original aparecen dos coincidencias y en la versión corregida ninguna. Resultado: \textbf{resuelto}. Como la clave de aplicación estuvo en el código, también debe revocarse en la cuenta de Google.
+
+	\subsubsection{C-2. Generador criptográfico para el código de recuperación (H-04)}
+	\textbf{Causa probable.} Se usó \texttt{System.Random}, la clase habitual para números aleatorios, sin considerar que su secuencia es predecible y que el código protege el cambio de contraseña.
+
+	\textbf{Solución.} Se reemplazó por \texttt{RandomNumberGenerator}, disponible en .NET Framework~4.8. Los bytes mayores o iguales a 248 se descartan para que los 62 caracteres tengan la misma probabilidad.
+	\begin{lstlisting}[language={[Sharp]C},caption={Generación corregida del código},label={lst:c2}]
+int limite = 256 - (256 % caracteres.Length);   // 248
+using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
+{
+    int i = 0;
+    while (i < longitud)
+    {
+        rng.GetBytes(buffer);
+        if (buffer[0] >= limite) continue;
+        codigo[i++] = caracteres[buffer[0] % caracteres.Length];
+    }
+}
+	\end{lstlisting}
+	\textbf{Comprobación.} La advertencia CA5394 desapareció en el nuevo análisis. Resultado: \textbf{resuelto}.
+
+	\subsubsection{C-3. Validación de valores nulos (H-05)}
+	\textbf{Causa probable.} Se asumió que los formularios siempre envían texto, pero los métodos son públicos y pueden llamarse desde otras clases.
+
+	\textbf{Solución.} \texttt{ValidarFortalezaContrasena} devuelve \texttt{false} con un mensaje cuando la contraseña es nula o vacía, y \texttt{ValidarUsuario} rechaza credenciales vacías antes de consultar la base de datos.
+	\begin{lstlisting}[language={[Sharp]C},caption={Validaciones agregadas},label={lst:c3}]
+if (string.IsNullOrEmpty(Usuario) || string.IsNullOrEmpty(Contrasena)) return false;
+...
+if (string.IsNullOrEmpty(password))
+{
+    mensajeError = "La contraseña no puede estar vacía.";
+    return false;
+}
+	\end{lstlisting}
+	\textbf{Comprobación.} CA1062 desapareció; la revisión manual confirmó que \texttt{CifrarContrasena} ya no recibe nulos desde el inicio de sesión. Resultado: \textbf{resuelto}.
+
+	\subsubsection{C-4. Eliminación del cifrado duplicado (H-06)}
+	\textbf{Causa probable.} El método se copió al crear la clase de usuarios en lugar de reutilizar el existente.
+
+	\textbf{Solución.} Se creó la clase estática \texttt{csSeguridad} con un único \texttt{CifrarContrasena}, que valida su parámetro y convierte los bytes con cultura invariante. Las dos copias se eliminaron y las cuatro llamadas usan la nueva clase. El algoritmo no cambió, de modo que los hashes ya guardados siguen siendo válidos; la migración a PBKDF2 (H-03) queda planteada para el sistema web, donde se usará bcrypt.
+	\begin{lstlisting}[language={[Sharp]C},caption={Clase \texttt{csSeguridad}},label={lst:c4}]
+public static class csSeguridad
+{
+    public static string CifrarContrasena(string contrasena)
+    {
+        if (contrasena == null) throw new ArgumentNullException(nameof(contrasena));
+        using (SHA256 sha = SHA256.Create())
+        {
+            byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(contrasena));
+            StringBuilder sb = new StringBuilder(hash.Length * 2);
+            foreach (byte b in hash)
+                sb.Append(b.ToString("x2", CultureInfo.InvariantCulture));
+            return sb.ToString();
+        }
+    }
+}
+	\end{lstlisting}
+	\textbf{Comprobación.} Desaparecieron dos CA1822, dos CA1305 y una CA1850. Aparecieron CA1510, que sugiere \texttt{ArgumentNullException.ThrowIfNull}, y la misma CA1850 en la nueva clase; ambas recomiendan métodos que no existen en .NET Framework~4.8, por lo que se documentan como no aplicables. Resultado: \textbf{resuelto}.
+
+	\subsubsection{C-5. Excepciones específicas en el envío de correo (H-07, parcial)}
+	\textbf{Causa probable.} Se capturó \texttt{Exception} para que un fallo del correo no cerrara la aplicación, y el error se escribía en la consola, que no existe en una aplicación de Windows Forms.
+
+	\textbf{Solución.} Solo se capturan \texttt{SmtpException} y \texttt{FormatException}, que son los fallos esperados del envío; cualquier otro error se propaga. El mensaje se registra con \texttt{Debug.WriteLine}.
+
+	\textbf{Comprobación.} CA1031 bajó de cinco a cuatro advertencias. Resultado: \textbf{resuelto en el método de envío de correo}. Las cuatro restantes (conexión, foto de perfil y auditoría) se dejaron porque su corrección cambia lo que reciben los formularios y debe hacerse junto con H-08.
+
+	\subsubsection{Resultado del nuevo análisis}
+	El Cuadro~\ref{tab:antesdespues} compara ambas ejecuciones. Las advertencias bajaron de 43 a 36 y desapareció la única advertencia de seguridad (CA5394). El Código~\ref{lst:salida2} muestra la salida completa del análisis sobre el código corregido.
+	\begin{table}[H]\centering
+		\caption{Advertencias antes y después de las correcciones}\label{tab:antesdespues}
+		\small\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{@{}>{\ttfamily}lccl@{}}
+			\toprule
+			\normalfont\bfseries Regla & \bfseries Original & \bfseries Corregido & \bfseries Corrección relacionada\\ \midrule
+			CA5394 & 1 & 0 & C-2\\
+			CA1062 & 1 & 0 & C-3\\
+			CA1822 & 5 & 3 & C-4\\
+			CA1305 & 17 & 15 & C-4\\
+			CA1850 & 2 & 1 & C-4 (no aplicable)\\
+			CA1031 & 5 & 4 & C-5\\
+			CA1510 & 0 & 1 & C-4 (no aplicable)\\
+			CA1707 & 6 & 6 & Fuera de alcance\\
+			CA1859 & 4 & 4 & Rechazada\\
+			CA1307 & 1 & 1 & Falso positivo\\
+			CA1001 & 1 & 1 & Pendiente\\ \midrule
+			\normalfont\bfseries Total & \bfseries 43 & \bfseries 36 & \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	\lstinputlisting[basicstyle=\ttfamily\scriptsize,numbers=none,caption={Salida de los Roslyn Analyzers sobre el código corregido},label={lst:salida2}]{evidencias/salida_corregido.txt}
+
+	Los hallazgos H-02, H-03, H-08, H-09 y H-10 no se corrigieron porque requieren cambiar procedimientos almacenados, migrar los hashes existentes o modificar la capa de presentación, lo que excede el alcance de la práctica. Quedan como requisitos de diseño para el sistema web.
+
+	\section{Conclusiones}
+	La inspección manual y la herramienta automatizada se complementaron. La inspección encontró los problemas más graves, como las credenciales escritas en el código, el uso de la cuenta \texttt{sa} y el hash de contraseñas sin sal, porque para reconocerlos hace falta entender qué representa cada dato. Los Roslyn Analyzers, en cambio, revisaron de forma exhaustiva detalles que una persona omite, como las conversiones sin cultura o los métodos que podrían ser estáticos.
+
+	Las advertencias de la herramienta no pueden aceptarse sin revisión. De 43 advertencias, varias resultaron falsos positivos o recomendaciones que no aplican al proyecto, y una de ellas, CA1859, habría empeorado el diseño si se hubiera seguido. Interpretar cada advertencia según el contexto fue tan importante como ejecutar el análisis.
+
+	Las cinco correcciones eliminaron la única vulnerabilidad detectada por la herramienta y redujeron las advertencias de 43 a 36, mientras que la nueva inspección confirmó que ya no quedan credenciales en el código. Para el sistema web parametrizable se recomienda incorporar desde el inicio un analizador estático en el editor, manejar las credenciales mediante variables de entorno, almacenar las contraseñas con bcrypt y usar una cuenta de base de datos con permisos mínimos. Aun así, estas medidas deberán acompañarse de pruebas, porque el análisis estático no comprueba que los cálculos de pagos ni los permisos se comporten como espera la finca.
+
+	\clearpage
+	\renewcommand{\refname}{Referencias bibliográficas}
+	\addcontentsline{toc}{section}{Referencias bibliográficas}
+	\bibliographystyle{IEEEtran}
+	\bibliography{referencias}
+\end{document}

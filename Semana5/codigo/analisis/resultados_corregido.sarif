@@ -1,0 +1,2054 @@
+{
+  "$schema": "http://json.schemastore.org/sarif-1.0.0",
+  "version": "1.0.0",
+  "runs": [
+    {
+      "tool": {
+        "name": "Microsoft (R) Visual C# Compiler",
+        "version": "4.8.0.0",
+        "fileVersion": "4.8.0-7.25569.25 (38896ab4)",
+        "semanticVersion": "4.8.0"
+      },
+      "results": [
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: csConexionbd",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 18,
+                  "endLine": 8,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: csAuditoria",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csAuditoria.cs",
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 18,
+                  "endLine": 9,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: csDashBoard",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csDashBoard.cs",
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 18,
+                  "endLine": 7,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: csSeguridad",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 25,
+                  "endLine": 11,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: csInicioSesion",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 18,
+                  "endLine": 10,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: csUserLoginCache",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUserLoginCache.cs",
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 25,
+                  "endLine": 9,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "CA1707",
+          "level": "warning",
+          "message": "Remove the underscores from member name CapaDeNegocios.csUserLoginCache.P_Gestion",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUserLoginCache.cs",
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 27,
+                  "endLine": 19,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1707",
+          "level": "warning",
+          "message": "Remove the underscores from member name CapaDeNegocios.csUserLoginCache.P_Produccion",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUserLoginCache.cs",
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 27,
+                  "endLine": 20,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1707",
+          "level": "warning",
+          "message": "Remove the underscores from member name CapaDeNegocios.csUserLoginCache.P_Embarques",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUserLoginCache.cs",
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 27,
+                  "endLine": 21,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1707",
+          "level": "warning",
+          "message": "Remove the underscores from member name CapaDeNegocios.csUserLoginCache.P_Inventario",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUserLoginCache.cs",
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 27,
+                  "endLine": 22,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1707",
+          "level": "warning",
+          "message": "Remove the underscores from member name CapaDeNegocios.csUserLoginCache.P_Reportes",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUserLoginCache.cs",
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 27,
+                  "endLine": 23,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1707",
+          "level": "warning",
+          "message": "Remove the underscores from member name CapaDeNegocios.csUserLoginCache.P_Configuracion",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUserLoginCache.cs",
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 27,
+                  "endLine": 24,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: csUsuario",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 18,
+                  "endLine": 20,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: abrirConexion",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/IConexionbd.cs",
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 14,
+                  "endLine": 13,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "IDE1006",
+          "level": "note",
+          "message": "Naming rule violation: These words must begin with upper case characters: cerrarConexion",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/IConexionbd.cs",
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 14,
+                  "endLine": 14,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "NamingStyle": "<NamingStyle ID=\"87e7c501-9948-4b53-b1eb-a6cbe918feee\" Name=\"Pascal Case\" Prefix=\"\" Suffix=\"\" WordSeparator=\"\" CapitalizationScheme=\"PascalCase\" />",
+              "OptionLanguage": "C#",
+              "OptionName": "NamingPreferences"
+            }
+          }
+        },
+        {
+          "ruleId": "CA1031",
+          "level": "warning",
+          "message": "Modify 'abrirConexion' to catch a more specific allowed exception type, or rethrow the exception",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 13,
+                  "endLine": 30,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1031",
+          "level": "warning",
+          "message": "Modify 'ObtenerFotoPerfil' to catch a more specific allowed exception type, or rethrow the exception",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 13,
+                  "endLine": 82,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 45,
+                  "endLine": 49,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 41,
+                  "endLine": 49,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 52,
+                  "endLine": 56,
+                  "endColumn": 66
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 48,
+                  "endLine": 56,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 44,
+                  "endLine": 58,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 40,
+                  "endLine": 58,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0063",
+          "level": "note",
+          "message": "'using' statement can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 17,
+                  "endLine": 49,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 17,
+                  "endLine": 62,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0063",
+          "level": "note",
+          "message": "'using' statement can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 21,
+                  "endLine": 56,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 21,
+                  "endLine": 61,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt64(object)' could vary based on the current user's locale settings. Replace this call in 'csUsuario.InsertarUsuario(string, string, long, byte[])' with a call to 'Convert.ToInt64(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 20,
+                  "endLine": 108,
+                  "endColumn": 60
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 45,
+                  "endLine": 77,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 41,
+                  "endLine": 77,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0063",
+          "level": "note",
+          "message": "'using' statement can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 17,
+                  "endLine": 77,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 17,
+                  "endLine": 88,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csConexionbd.EjecutarScalarSP(string, params SqlParameter[])' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 28,
+                  "endLine": 87,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1031",
+          "level": "warning",
+          "message": "Modify 'EjecutarScalarSP' to catch a more specific allowed exception type, or rethrow the exception",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 13,
+                  "endLine": 90,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1001",
+          "level": "warning",
+          "message": "Type 'csConexionbd' owns disposable field(s) 'oCon' but is not disposable",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 18,
+                  "endLine": 8,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csUsuario.ActualizarUsuario(long, string, string, long, byte[])' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 24,
+                  "endLine": 124,
+                  "endColumn": 66
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0044",
+          "level": "note",
+          "message": "Make field readonly",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/CapaDeDatos/csConexionbd.cs",
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 24,
+                  "endLine": 11,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csUsuario.EliminarUsuario(long, long)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 57,
+                  "endLine": 138,
+                  "endColumn": 97
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1307",
+          "level": "warning",
+          "message": "'string.Replace(string, string?)' has a method overload that takes a 'StringComparison' parameter. Replace this call in 'CapaDeNegocios.csUsuario.ValidarCodigo(long, string)' with a call to 'string.Replace(string, string?, System.StringComparison)' for clarity of intent.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 169,
+                  "startColumn": 26,
+                  "endLine": 169,
+                  "endColumn": 108
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1307",
+          "level": "warning",
+          "message": "'string.Replace(string, string?)' has a method overload that takes a 'StringComparison' parameter. Replace this call in 'CapaDeNegocios.csUsuario.ValidarCodigo(long, string)' with a call to 'string.Replace(string, string?, System.StringComparison)' for clarity of intent.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 169,
+                  "startColumn": 26,
+                  "endLine": 169,
+                  "endColumn": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1307",
+          "level": "warning",
+          "message": "'string.Replace(string, string?)' has a method overload that takes a 'StringComparison' parameter. Replace this call in 'CapaDeNegocios.csUsuario.ValidarCodigo(long, string)' with a call to 'string.Replace(string, string?, System.StringComparison)' for clarity of intent.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 169,
+                  "startColumn": 26,
+                  "endLine": 169,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1307",
+          "level": "warning",
+          "message": "'string.Replace(string, string?)' has a method overload that takes a 'StringComparison' parameter. Replace this call in 'CapaDeNegocios.csUsuario.ValidarCodigo(long, string)' with a call to 'string.Replace(string, string?, System.StringComparison)' for clarity of intent.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 169,
+                  "startColumn": 26,
+                  "endLine": 169,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "SYSLIB1045",
+          "level": "note",
+          "message": "Use 'GeneratedRegexAttribute' to generate the regular expression implementation at compile-time.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 207,
+                  "startColumn": 18,
+                  "endLine": 207,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "SYSLIB1045",
+          "level": "note",
+          "message": "Use 'GeneratedRegexAttribute' to generate the regular expression implementation at compile-time.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 212,
+                  "startColumn": 18,
+                  "endLine": 212,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "SYSLIB1045",
+          "level": "note",
+          "message": "Use 'GeneratedRegexAttribute' to generate the regular expression implementation at compile-time.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 217,
+                  "startColumn": 18,
+                  "endLine": 217,
+                  "endColumn": 69
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 255,
+                  "startColumn": 44,
+                  "endLine": 255,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 255,
+                  "startColumn": 40,
+                  "endLine": 255,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 47,
+                  "endLine": 278,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 43,
+                  "endLine": 278,
+                  "endColumn": 60
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 291,
+                  "startColumn": 47,
+                  "endLine": 291,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 291,
+                  "startColumn": 43,
+                  "endLine": 291,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 292,
+                  "startColumn": 59,
+                  "endLine": 292,
+                  "endColumn": 73
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 292,
+                  "startColumn": 55,
+                  "endLine": 295,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 301,
+                  "startColumn": 52,
+                  "endLine": 301,
+                  "endColumn": 62
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 301,
+                  "startColumn": 48,
+                  "endLine": 301,
+                  "endColumn": 85
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0063",
+          "level": "note",
+          "message": "'using' statement can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 17,
+                  "endLine": 278,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 17,
+                  "endLine": 307,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0063",
+          "level": "note",
+          "message": "'using' statement can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 301,
+                  "startColumn": 21,
+                  "endLine": 301,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 301,
+                  "startColumn": 21,
+                  "endLine": 306,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1822",
+          "level": "warning",
+          "message": "Member 'GenerarHtmlCorreo' does not access instance data and can be marked as static",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 324,
+                  "startColumn": 24,
+                  "endLine": 324,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1822",
+          "level": "warning",
+          "message": "Member 'ObtenerMimeType' does not access instance data and can be marked as static",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 359,
+                  "startColumn": 24,
+                  "endLine": 359,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1859",
+          "level": "warning",
+          "message": "Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 'CapaDatos.csConexionbd' for improved performance",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csUsuario.cs",
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 38,
+                  "endLine": 24,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 21,
+                  "endLine": 64,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 17,
+                  "endLine": 64,
+                  "endColumn": 88
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 21,
+                  "endLine": 65,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 17,
+                  "endLine": 65,
+                  "endColumn": 101
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt64(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.ValidarUsuario()' with a call to 'Convert.ToInt64(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 59,
+                  "endLine": 76,
+                  "endColumn": 91
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt64(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarDatosPerfil(DataRow)' with a call to 'Convert.ToInt64(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 65,
+                  "endLine": 99,
+                  "endColumn": 100
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt64(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarDatosPerfil(DataRow)' with a call to 'Convert.ToInt64(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 51,
+                  "endLine": 101,
+                  "endColumn": 79
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0300",
+          "level": "note",
+          "message": "Collection initialization can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 32,
+                  "endLine": 63,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 32,
+                  "endLine": 66,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarPermisos(DataRow)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 64,
+                  "endLine": 109,
+                  "endColumn": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarPermisos(DataRow)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 70,
+                  "endLine": 110,
+                  "endColumn": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarPermisos(DataRow)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 68,
+                  "endLine": 111,
+                  "endColumn": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarPermisos(DataRow)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 70,
+                  "endLine": 112,
+                  "endColumn": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarPermisos(DataRow)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 66,
+                  "endLine": 113,
+                  "endColumn": 99
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csInicioSesion.CargarPermisos(DataRow)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 76,
+                  "endLine": 114,
+                  "endColumn": 114
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1859",
+          "level": "warning",
+          "message": "Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 'CapaDatos.csConexionbd' for improved performance",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csInicioSesion.cs",
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 38,
+                  "endLine": 37,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0090",
+          "level": "note",
+          "message": "'new' expression can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 40,
+                  "endLine": 20,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 36,
+                  "endLine": 20,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "IDE0063",
+          "level": "note",
+          "message": "'using' statement can be simplified",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 13,
+                  "endLine": 17,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 13,
+                  "endLine": 24,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1510",
+          "level": "warning",
+          "message": "Use 'ArgumentNullException.ThrowIfNull' instead of explicitly throwing a new exception instance",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 13,
+                  "endLine": 15,
+                  "endColumn": 89
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 17,
+                  "endLine": 15,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1850",
+          "level": "warning",
+          "message": "Prefer static 'System.Security.Cryptography.SHA256.HashData' method over 'ComputeHash'",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 31,
+                  "endLine": 19,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///corregido/USUARIOS/csSeguridad.cs",
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 27,
+                  "endLine": 17,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "ComputeTypePropertyKey": "ComputeHash",
+              "DeleteHashCreationPropertyKey": "DeleteHashCreationPropertyKey",
+              "HashCreationIndexPropertyKey": "0",
+              "TargetHashTypeDiagnosticPropertyKey": "SHA256"
+            }
+          }
+        },
+        {
+          "ruleId": "CA1859",
+          "level": "warning",
+          "message": "Change type of field 'conexion' from 'CapaDeDatos.IConexionbd' to 'CapaDatos.csConexionbd' for improved performance",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csDashBoard.cs",
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 38,
+                  "endLine": 9,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csAuditoria.ProcesarRespuestaSP(DataTable)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csAuditoria.cs",
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 24,
+                  "endLine": 84,
+                  "endColumn": 62
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1305",
+          "level": "warning",
+          "message": "The behavior of 'Convert.ToInt32(object)' could vary based on the current user's locale settings. Replace this call in 'csAuditoria.ProcesarRespuestaSP(DataTable)' with a call to 'Convert.ToInt32(object, IFormatProvider)'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csAuditoria.cs",
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 24,
+                  "endLine": 88,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1031",
+          "level": "warning",
+          "message": "Modify 'RegistrarAccion' to catch a more specific allowed exception type, or rethrow the exception",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csAuditoria.cs",
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 17,
+                  "endLine": 50,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1822",
+          "level": "warning",
+          "message": "Member 'ProcesarRespuestaSP' does not access instance data and can be marked as static",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csAuditoria.cs",
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 21,
+                  "endLine": 78,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "CA1859",
+          "level": "warning",
+          "message": "Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 'CapaDatos.csConexionbd' for improved performance",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///corregido/USUARIOS/csAuditoria.cs",
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 38,
+                  "endLine": 13,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        }
+      ],
+      "rules": {
+        "CA1001": {
+          "id": "CA1001",
+          "shortDescription": "Types that own disposable fields should be disposable",
+          "fullDescription": "A class declares and implements an instance field that is a System.IDisposable type, and the class does not implement IDisposable. A class that declares an IDisposable field indirectly owns an unmanaged resource and should implement the IDisposable interface.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1001",
+          "properties": {
+            "category": "Design",
+            "isEnabledByDefault": true,
+            "tags": [
+              "PortedFromFxCop",
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1031": {
+          "id": "CA1031",
+          "shortDescription": "Do not catch general exception types",
+          "fullDescription": "A general exception such as System.Exception or System.SystemException or a disallowed exception type is caught in a catch statement, or a general catch clause is used. General and disallowed exceptions should not be caught.",
+          "defaultLevel": "warning",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1031",
+          "properties": {
+            "category": "Design",
+            "isEnabledByDefault": false,
+            "tags": [
+              "PortedFromFxCop",
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1305": {
+          "id": "CA1305",
+          "shortDescription": "Specify IFormatProvider",
+          "fullDescription": "A method or constructor calls one or more members that have overloads that accept a System.IFormatProvider parameter, and the method or constructor does not call the overload that takes the IFormatProvider parameter. When a System.Globalization.CultureInfo or IFormatProvider object is not supplied, the default value that is supplied by the overloaded member might not have the effect that you want in all locales. If the result will be based on the input from/output displayed to the user, specify 'CultureInfo.CurrentCulture' as the 'IFormatProvider'. Otherwise, if the result will be stored and accessed by software, such as when it is loaded from disk/database and when it is persisted to disk/database, specify 'CultureInfo.InvariantCulture'.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1305",
+          "properties": {
+            "category": "Globalization",
+            "isEnabledByDefault": true,
+            "tags": [
+              "PortedFromFxCop",
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1307": {
+          "id": "CA1307",
+          "shortDescription": "Specify StringComparison for clarity",
+          "fullDescription": "A string comparison operation uses a method overload that does not set a StringComparison parameter. It is recommended to use the overload with StringComparison parameter for clarity of intent. If the result will be displayed to the user, such as when sorting a list of items for display in a list box, specify 'StringComparison.CurrentCulture' or 'StringComparison.CurrentCultureIgnoreCase' as the 'StringComparison' parameter. If comparing case-insensitive identifiers, such as file paths, environment variables, or registry keys and values, specify 'StringComparison.OrdinalIgnoreCase'. Otherwise, if comparing case-sensitive identifiers, specify 'StringComparison.Ordinal'.",
+          "defaultLevel": "warning",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1307",
+          "properties": {
+            "category": "Globalization",
+            "isEnabledByDefault": false,
+            "tags": [
+              "PortedFromFxCop",
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1510": {
+          "id": "CA1510",
+          "shortDescription": "Use ArgumentNullException throw helper",
+          "fullDescription": "Throw helpers are simpler and more efficient than an if block constructing a new exception instance.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1510",
+          "properties": {
+            "category": "Maintainability",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1707": {
+          "id": "CA1707",
+          "shortDescription": "Identifiers should not contain underscores",
+          "fullDescription": "By convention, identifier names do not contain the underscore (_) character. This rule checks namespaces, types, members, and parameters.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1707",
+          "properties": {
+            "category": "Naming",
+            "isEnabledByDefault": true,
+            "tags": [
+              "PortedFromFxCop",
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1822": {
+          "id": "CA1822",
+          "shortDescription": "Mark members as static",
+          "fullDescription": "Members that do not access instance data or call instance methods can be marked as static. After you mark the methods as static, the compiler will emit nonvirtual call sites to these members. This can give you a measurable performance gain for performance-sensitive code.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1822",
+          "properties": {
+            "category": "Performance",
+            "isEnabledByDefault": true,
+            "tags": [
+              "PortedFromFxCop",
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1850": {
+          "id": "CA1850",
+          "shortDescription": "Prefer static 'HashData' method over 'ComputeHash'",
+          "fullDescription": "It is more efficient to use the static 'HashData' method over creating and managing a HashAlgorithm instance to call 'ComputeHash'.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1850",
+          "properties": {
+            "category": "Performance",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "CA1859": {
+          "id": "CA1859",
+          "shortDescription": "Use concrete types when possible for improved performance",
+          "fullDescription": "Using concrete types avoids virtual or interface call overhead and enables inlining.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1859",
+          "properties": {
+            "category": "Performance",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnabledRuleInAggressiveMode"
+            ]
+          }
+        },
+        "IDE0044": {
+          "id": "IDE0044",
+          "shortDescription": "Add readonly modifier",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0044",
+          "properties": {
+            "category": "Style",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnforceOnBuild_HighlyRecommended"
+            ]
+          }
+        },
+        "IDE0063": {
+          "id": "IDE0063",
+          "shortDescription": "Use simple 'using' statement",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0063",
+          "properties": {
+            "category": "Style",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnforceOnBuild_Recommended"
+            ]
+          }
+        },
+        "IDE0090": {
+          "id": "IDE0090",
+          "shortDescription": "Use 'new(...)'",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0090",
+          "properties": {
+            "category": "Style",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnforceOnBuild_Recommended"
+            ]
+          }
+        },
+        "IDE0300": {
+          "id": "IDE0300",
+          "shortDescription": "Simplify collection initialization",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0300",
+          "properties": {
+            "category": "Style",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnforceOnBuild_Recommended"
+            ]
+          }
+        },
+        "IDE1006": {
+          "id": "IDE1006",
+          "shortDescription": "Naming Styles",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide1006",
+          "properties": {
+            "category": "Style",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Telemetry",
+              "EnforceOnBuild_Recommended"
+            ]
+          }
+        },
+        "SYSLIB1045": {
+          "id": "SYSLIB1045",
+          "shortDescription": "Convert to 'GeneratedRegexAttribute'.",
+          "defaultLevel": "note",
+          "helpUri": "https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/syslib1045",
+          "properties": {
+            "category": "Performance",
+            "isEnabledByDefault": true
+          }
+        }
+      }
+    }
+  ]
+}

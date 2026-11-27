@@ -1,0 +1,12 @@
+root = true
+[*.cs]
+# Severidad base: todas las reglas del conjunto "All" como advertencia
+dotnet_analyzer_diagnostic.severity = warning
+# Reglas de globalización/localización no aplican a un sistema monolingüe en español
+dotnet_analyzer_diagnostic.category-Globalization.severity = none
+[Stubs/**.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
+[Dependencias/**.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Proyecto auxiliar: solo compila el módulo USUARIOS y la capa de datos para ejecutar los Roslyn Analyzers -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>All</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ErrorLog>resultados.sarif,version=2.1</ErrorLog>
+    <CodigoFuente Condition="'$(CodigoFuente)'==''">../original</CodigoFuente>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CodigoFuente)/**/*.cs" />
+    <Compile Include="Stubs/*.cs" />
+    <Compile Include="Dependencias/*.cs" />
+  </ItemGroup>
+</Project>

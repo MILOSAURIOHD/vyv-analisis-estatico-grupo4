@@ -1,0 +1,222 @@
+diff -ruN --strip-trailing-cr original/CapaDeDatos/csConexionbd.cs corregido/CapaDeDatos/csConexionbd.cs
+--- original/CapaDeDatos/csConexionbd.cs	2026-11-26 19:35:30.839033857 -0500
++++ corregido/CapaDeDatos/csConexionbd.cs	2026-11-26 19:35:02.817278525 -0500
+@@ -12,7 +12,10 @@
+ 
+         public csConexionbd()
+         {
+-            cadenaConexion = @"Server=DESKTOP-DRDGLES\SQLEXPRESSDANIEL;Database=bdFincaSanRafael;User Id=sa;Password=<OCULTA>;";
++            // H-01: la cadena se lee del entorno; ya no se guarda usuario ni contraseña en el código
++            cadenaConexion = Environment.GetEnvironmentVariable("FINCA_DB_CONEXION");
++            if (string.IsNullOrWhiteSpace(cadenaConexion))
++                throw new InvalidOperationException("No se definió la variable de entorno FINCA_DB_CONEXION.");
+         }
+ 
+         public bool abrirConexion()
+diff -ruN --strip-trailing-cr original/USUARIOS/csInicioSesion.cs corregido/USUARIOS/csInicioSesion.cs
+--- original/USUARIOS/csInicioSesion.cs	2026-11-26 19:32:25.013008988 -0500
++++ corregido/USUARIOS/csInicioSesion.cs	2026-11-26 19:35:02.817543018 -0500
+@@ -4,8 +4,6 @@
+ using System;
+ using System.Data;
+ using System.Data.SqlClient;
+-using System.Security.Cryptography;
+-using System.Text;
+ 
+ namespace CapaDeNegocios
+ {
+@@ -56,7 +54,10 @@
+ 
+         public bool ValidarUsuario()
+         {
+-            string contrasenaCifrada = CifrarContrasena(Contrasena);
++            // H-04: sin contraseña no se consulta la base de datos
++            if (string.IsNullOrEmpty(Usuario) || string.IsNullOrEmpty(Contrasena)) return false;
++
++            string contrasenaCifrada = csSeguridad.CifrarContrasena(Contrasena);
+ 
+             // Preparamos los parámetros para el SP de Login
+             SqlParameter[] p = {
+@@ -91,22 +92,6 @@
+             return true;
+         }
+ 
+-        private string CifrarContrasena(string contrasena)
+-        {
+-            // Algoritmo SHA256 para proteger la contraseña
+-            using (SHA256 sha = SHA256.Create())
+-            {
+-                byte[] bytes = Encoding.UTF8.GetBytes(contrasena);
+-                byte[] hash = sha.ComputeHash(bytes);
+-
+-                StringBuilder sb = new StringBuilder();
+-                foreach (byte b in hash)
+-                    sb.Append(b.ToString("x2"));
+-
+-                return sb.ToString();
+-            }
+-        }
+-
+         // --- Funciones de Apoyo (Carga de datos) ---
+ 
+         private void CargarDatosPerfil(DataRow dr)
+diff -ruN --strip-trailing-cr original/USUARIOS/csSeguridad.cs corregido/USUARIOS/csSeguridad.cs
+--- original/USUARIOS/csSeguridad.cs	1969-12-31 19:00:00.000000000 -0500
++++ corregido/USUARIOS/csSeguridad.cs	2026-11-26 19:35:02.824578367 -0500
+@@ -0,0 +1,27 @@
++using System;
++using System.Globalization;
++using System.Security.Cryptography;
++using System.Text;
++
++namespace CapaDeNegocios.USUARIOS
++{
++    /// <summary>
++    /// H-02: punto único para el cifrado de contraseñas, antes duplicado en csInicioSesion y csUsuario.
++    /// </summary>
++    public static class csSeguridad
++    {
++        public static string CifrarContrasena(string contrasena)
++        {
++            if (contrasena == null) throw new ArgumentNullException(nameof(contrasena));
++
++            using (SHA256 sha = SHA256.Create())
++            {
++                byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(contrasena));
++                StringBuilder sb = new StringBuilder(hash.Length * 2);
++                foreach (byte b in hash)
++                    sb.Append(b.ToString("x2", CultureInfo.InvariantCulture));
++                return sb.ToString();
++            }
++        }
++    }
++}
+diff -ruN --strip-trailing-cr original/USUARIOS/csUsuario.cs corregido/USUARIOS/csUsuario.cs
+--- original/USUARIOS/csUsuario.cs	2026-11-26 19:35:30.839820391 -0500
++++ corregido/USUARIOS/csUsuario.cs	2026-11-26 19:35:02.818025720 -0500
+@@ -11,6 +11,7 @@
+ using System.Net.Mail;
+ using System.Net.Mime;
+ using System.Security.Cryptography;
++using System.Diagnostics;
+ using System.Text;
+ using System.Text.RegularExpressions;
+ 
+@@ -94,7 +95,7 @@
+             if (string.IsNullOrEmpty(contrasena))
+                 throw new ArgumentException("La contraseña no puede estar vacía.");
+ 
+-            string passCifrada = CifrarContrasena(contrasena);
++            string passCifrada = csSeguridad.CifrarContrasena(contrasena);
+ 
+             DataTable dt = _conexion.RetornaDataTableSP("IUSUARIO",
+                 new SqlParameter("@USUARIO", usuario),
+@@ -109,7 +110,7 @@
+ 
+         public int ActualizarUsuario(long idUsuario, string usuario, string contrasena, long idTrabajador, byte[] fotoPerfil)
+         {
+-            string passCifrada = CifrarContrasena(contrasena);
++            string passCifrada = csSeguridad.CifrarContrasena(contrasena);
+ 
+             DataTable dt = _conexion.RetornaDataTableSP("UUSUARIO",
+                 new SqlParameter("@IDUSUARIO", SqlDbType.BigInt) { Value = idUsuario },
+@@ -176,7 +177,7 @@
+ 
+         public bool ResetearContrasena(long idUsuario, string nuevaPass)
+         {
+-            string passCifrada = CifrarContrasena(nuevaPass);
++            string passCifrada = csSeguridad.CifrarContrasena(nuevaPass);
+ 
+             DataTable dt = _conexion.RetornaDataTableSP("SP_RESETEAR_PASS_DIRECTO",
+                 new SqlParameter("@IDUSUARIO", idUsuario),
+@@ -185,18 +186,6 @@
+             return dt != null && dt.Rows.Count > 0;
+         }
+ 
+-        private string CifrarContrasena(string contrasena)
+-        {
+-            using (SHA256 sha = SHA256.Create())
+-            {
+-                byte[] bytes = Encoding.UTF8.GetBytes(contrasena);
+-                byte[] hash = sha.ComputeHash(bytes);
+-                StringBuilder sb = new StringBuilder();
+-                foreach (byte b in hash) sb.Append(b.ToString("x2"));
+-                return sb.ToString();
+-            }
+-        }
+-
+         #endregion
+ 
+         #region Utilidades y Validaciones
+@@ -204,6 +193,12 @@
+         public bool ValidarFortalezaContrasena(string password, out string mensajeError)
+         {
+             mensajeError = "";
++            // H-04: una contraseña nula se rechaza en lugar de provocar NullReferenceException
++            if (string.IsNullOrEmpty(password))
++            {
++                mensajeError = "La contraseña no puede estar vacía.";
++                return false;
++            }
+             if (password.Length < 8)
+             {
+                 mensajeError = "La contraseña debe tener al menos 8 caracteres.";
+@@ -229,10 +224,23 @@
+ 
+         public string GenerarCodigoAlfanumerico(int longitud = 6)
+         {
++            // H-03: RandomNumberGenerator es criptográficamente seguro; Random es predecible
+             const string caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+-            Random random = new Random();
+-            return new string(Enumerable.Repeat(caracteres, longitud)
+-              .Select(s => s[random.Next(s.Length)]).ToArray());
++            // Se descartan los bytes >= 248 (4 x 62) para que cada carácter tenga la misma probabilidad
++            int limite = 256 - (256 % caracteres.Length);
++            char[] codigo = new char[longitud];
++            byte[] buffer = new byte[1];
++            using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
++            {
++                int i = 0;
++                while (i < longitud)
++                {
++                    rng.GetBytes(buffer);
++                    if (buffer[0] >= limite) continue;
++                    codigo[i++] = caracteres[buffer[0] % caracteres.Length];
++                }
++            }
++            return new string(codigo);
+         }
+ 
+         #endregion
+@@ -262,9 +270,10 @@
+                     if (dr["FOTO_EMPRESA"] != DBNull.Value) fotoBytes = (byte[])dr["FOTO_EMPRESA"];
+                 }
+ 
+-                // 2. Configuración del correo (Debería estar en config, pero mantenemos tu lógica)
+-                string correoEmisor = "efuertesa2@uteq.edu.ec";
+-                string passwordEmisor = "<CLAVE_DE_APLICACION_OCULTA>";
++                // 2. H-01: credenciales SMTP leídas del entorno, no del código fuente
++                string correoEmisor = Environment.GetEnvironmentVariable("FINCA_SMTP_USUARIO");
++                string passwordEmisor = Environment.GetEnvironmentVariable("FINCA_SMTP_CLAVE");
++                if (string.IsNullOrEmpty(correoEmisor) || string.IsNullOrEmpty(passwordEmisor)) return false;
+ 
+                 using (MailMessage mail = new MailMessage())
+                 {
+@@ -299,9 +308,15 @@
+ 
+                 return true;
+             }
+-            catch (Exception ex)
++            // H-05: solo se capturan los fallos esperados del envío; el resto se propaga
++            catch (SmtpException ex)
++            {
++                Debug.WriteLine("Error enviando correo: " + ex.Message);
++                return false;
++            }
++            catch (FormatException ex)
+             {
+-                Console.WriteLine("Error enviando correo: " + ex.Message);
++                Debug.WriteLine("Correo de destino no válido: " + ex.Message);
+                 return false;
+             }
+         }

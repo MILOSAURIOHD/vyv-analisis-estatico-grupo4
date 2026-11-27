@@ -1,0 +1,43 @@
+CapaDeDatos/csConexionbd.cs(27,13): warning CA1031: Modify 'abrirConexion' to catch a more specific allowed exception 
+CapaDeDatos/csConexionbd.cs(8,18): warning CA1001: Type 'csConexionbd' owns disposable field(s) 'oCon' but is not disp
+CapaDeDatos/csConexionbd.cs(84,28): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+CapaDeDatos/csConexionbd.cs(87,13): warning CA1031: Modify 'EjecutarScalarSP' to catch a more specific allowed excepti
+USUARIOS/csAuditoria.cs(13,38): warning CA1859: Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 'Ca
+USUARIOS/csAuditoria.cs(50,17): warning CA1031: Modify 'RegistrarAccion' to catch a more specific allowed exception ty
+USUARIOS/csAuditoria.cs(78,21): warning CA1822: Member 'ProcesarRespuestaSP' does not access instance data and can be 
+USUARIOS/csAuditoria.cs(84,24): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curr
+USUARIOS/csAuditoria.cs(88,24): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curr
+USUARIOS/csDashBoard.cs(9,38): warning CA1859: Change type of field 'conexion' from 'CapaDeDatos.IConexionbd' to 'Capa
+USUARIOS/csInicioSesion.cs(100,31): warning CA1850: Prefer static 'System.Security.Cryptography.SHA256.HashData' metho
+USUARIOS/csInicioSesion.cs(104,31): warning CA1305: The behavior of 'byte.ToString(string)' could vary based on the cu
+USUARIOS/csInicioSesion.cs(114,65): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(116,51): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(124,64): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(125,70): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(126,68): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(127,70): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(128,66): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(129,76): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(39,38): warning CA1859: Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 
+USUARIOS/csInicioSesion.cs(75,59): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the c
+USUARIOS/csInicioSesion.cs(94,24): warning CA1822: Member 'CifrarContrasena' does not access instance data and can be 
+USUARIOS/csUserLoginCache.cs(19,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(20,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(21,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(22,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(23,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(24,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUsuario.cs(107,20): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the curre
+USUARIOS/csUsuario.cs(123,24): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curre
+USUARIOS/csUsuario.cs(137,57): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curre
+USUARIOS/csUsuario.cs(168,26): warning CA1307: 'string.Replace(string, string?)' has a method overload that takes a 'S
+USUARIOS/csUsuario.cs(188,24): warning CA1822: Member 'CifrarContrasena' does not access instance data and can be mark
+USUARIOS/csUsuario.cs(193,31): warning CA1850: Prefer static 'System.Security.Cryptography.SHA256.HashData' method ove
+USUARIOS/csUsuario.cs(195,52): warning CA1305: The behavior of 'byte.ToString(string)' could vary based on the current
+USUARIOS/csUsuario.cs(207,17): warning CA1062: In externally visible method 'bool csUsuario.ValidarFortalezaContrasena
+USUARIOS/csUsuario.cs(23,38): warning CA1859: Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 'Capa
+USUARIOS/csUsuario.cs(235,30): warning CA5394: Random is an insecure random number generator. Use cryptographically se
+USUARIOS/csUsuario.cs(302,13): warning CA1031: Modify 'EnviarCorreoRecuperacion' to catch a more specific allowed exce
+USUARIOS/csUsuario.cs(309,24): warning CA1822: Member 'GenerarHtmlCorreo' does not access instance data and can be mar
+USUARIOS/csUsuario.cs(344,24): warning CA1822: Member 'ObtenerMimeType' does not access instance data and can be marke
+USUARIOS/csUsuario.cs(81,13): warning CA1031: Modify 'ObtenerFotoPerfil' to catch a more specific allowed exception ty

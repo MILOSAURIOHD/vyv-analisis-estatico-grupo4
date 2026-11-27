@@ -1,0 +1,36 @@
+CapaDeDatos/csConexionbd.cs(30,13): warning CA1031: Modify 'abrirConexion' to catch a more specific allowed exception 
+CapaDeDatos/csConexionbd.cs(8,18): warning CA1001: Type 'csConexionbd' owns disposable field(s) 'oCon' but is not disp
+CapaDeDatos/csConexionbd.cs(87,28): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+CapaDeDatos/csConexionbd.cs(90,13): warning CA1031: Modify 'EjecutarScalarSP' to catch a more specific allowed excepti
+USUARIOS/csAuditoria.cs(13,38): warning CA1859: Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 'Ca
+USUARIOS/csAuditoria.cs(50,17): warning CA1031: Modify 'RegistrarAccion' to catch a more specific allowed exception ty
+USUARIOS/csAuditoria.cs(78,21): warning CA1822: Member 'ProcesarRespuestaSP' does not access instance data and can be 
+USUARIOS/csAuditoria.cs(84,24): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curr
+USUARIOS/csAuditoria.cs(88,24): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curr
+USUARIOS/csDashBoard.cs(9,38): warning CA1859: Change type of field 'conexion' from 'CapaDeDatos.IConexionbd' to 'Capa
+USUARIOS/csInicioSesion.cs(101,51): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(109,64): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(110,70): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(111,68): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(112,70): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(113,66): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(114,76): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the 
+USUARIOS/csInicioSesion.cs(37,38): warning CA1859: Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 
+USUARIOS/csInicioSesion.cs(76,59): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the c
+USUARIOS/csInicioSesion.cs(99,65): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the c
+USUARIOS/csSeguridad.cs(15,13): warning CA1510: Use 'ArgumentNullException.ThrowIfNull' instead of explicitly throwing
+USUARIOS/csSeguridad.cs(19,31): warning CA1850: Prefer static 'System.Security.Cryptography.SHA256.HashData' method ov
+USUARIOS/csUserLoginCache.cs(19,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(20,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(21,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(22,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(23,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUserLoginCache.cs(24,27): warning CA1707: Remove the underscores from member name CapaDeNegocios.csUserLogi
+USUARIOS/csUsuario.cs(108,20): warning CA1305: The behavior of 'Convert.ToInt64(object)' could vary based on the curre
+USUARIOS/csUsuario.cs(124,24): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curre
+USUARIOS/csUsuario.cs(138,57): warning CA1305: The behavior of 'Convert.ToInt32(object)' could vary based on the curre
+USUARIOS/csUsuario.cs(169,26): warning CA1307: 'string.Replace(string, string?)' has a method overload that takes a 'S
+USUARIOS/csUsuario.cs(24,38): warning CA1859: Change type of field '_conexion' from 'CapaDeDatos.IConexionbd' to 'Capa
+USUARIOS/csUsuario.cs(324,24): warning CA1822: Member 'GenerarHtmlCorreo' does not access instance data and can be mar
+USUARIOS/csUsuario.cs(359,24): warning CA1822: Member 'ObtenerMimeType' does not access instance data and can be marke
+USUARIOS/csUsuario.cs(82,13): warning CA1031: Modify 'ObtenerFotoPerfil' to catch a more specific allowed exception ty
