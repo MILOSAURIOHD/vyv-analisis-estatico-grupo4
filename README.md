@@ -13,12 +13,14 @@ Práctica de análisis estático sobre el módulo de usuarios (`CapaDeNegocios/U
 
 ## Estructura
 ```
-codigo/
-├── original/          Código tal como se analizó
-├── corregido/         Código con las correcciones C-1 a C-5
-├── analisis/          Proyecto de configuración de Roslyn Analyzers y resultados (SARIF y salidas de consola)
-├── correcciones.diff  Diferencias entre original y corregido
-└── README.md          Instrucciones para reproducir el análisis
+Semana5/
+├── informe/           Informe en LaTeX y PDF
+└── codigo/
+    ├── original/          Código tal como se analizó
+    ├── corregido/         Código con las correcciones C-1 a C-5
+    ├── analisis/          Configuración de Roslyn Analyzers y resultados
+    ├── correcciones.diff  Diferencias entre original y corregido
+    └── README.md          Instrucciones para reproducir el análisis
 ```
 
 ## Correcciones aplicadas
